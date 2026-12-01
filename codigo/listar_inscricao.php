@@ -30,7 +30,9 @@ require_once "conexao.php";
                 AND inscricao.idfuncao = funcao.idfuncao";
 
         $comando = mysqli_prepare($conexao, $sql);
+
         mysqli_stmt_execute($comando);
+
         $inscricoes = mysqli_stmt_get_result($comando);
 
         while ($inscricao = mysqli_fetch_array($inscricoes)) {
@@ -45,29 +47,37 @@ require_once "conexao.php";
 
             echo "ID: $idinscricao";
             echo "<br>";
+
             echo "Participante: $nome";
             echo "<br>";
+
             echo "Acampamento: $nome_acampamento";
             echo "<br>";
+
             echo "Ano: $ano";
             echo "<br>";
+
             echo "Função: $tipo";
             echo "<br>";
 
             echo "</div>";
-            echo <a href="cad_inscricao.php?idinscricao=<?php echo $inscricao['idinscricao']; ?>">Editar</a>
+
+            echo "<a href='editar_inscricao.php?idinscricao=" . $idinscricao . "'>Editar</a>";
+
             echo "<hr>";
 
         }
+
         ?>
 
     </div>
 
     <br>
+
     <a href="cad_inscricao.php">Cadastrar inscrição</a>
-    <br>
+
+    <br><br>
+
     <a href="home.php">Voltar</a>
-
 </body>
-
 </html>

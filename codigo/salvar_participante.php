@@ -22,5 +22,5 @@ $comando = mysqli_prepare($conexao, $sql);
 mysqli_stmt_bind_param($comando, "ssss", $nome, $data_nascimento, $telefone, $novo_nome);
 mysqli_stmt_execute($comando);
 
-header("Location: index.php");
+header("Location: home.php");
 ?>

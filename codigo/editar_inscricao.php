@@ -1,4 +1,3 @@
-
 <?php
 require_once "verificar_sessao.php";
 require_once "conexao.php";
@@ -16,6 +15,48 @@ mysqli_stmt_execute($comando);
 $resultado = mysqli_stmt_get_result($comando);
 
 $inscricao = mysqli_fetch_array($resultado);
+
+// Buscar as observações da inscrição
+
+$sql = "SELECT * FROM observacao WHERE inscricao_idinscricao = ?";
+
+$comando = mysqli_prepare($conexao, $sql);
+
+mysqli_stmt_bind_param($comando, "i", $idinscricao);
+
+mysqli_stmt_execute($comando);
+
+$resultado_observacao = mysqli_stmt_get_result($comando);
+
+
+$alergia = "";
+$lactose = "";
+$remedio = "";
+$seletividade = "";
+$nenhuma = "";
+
+while ($observacao = mysqli_fetch_array($resultado_observacao)) {
+
+    if ($observacao['tipo'] == "Alergia a glutem") {
+        $alergia = "checked";
+    }
+
+    if ($observacao['tipo'] == "intolerante a lactose") {
+        $lactose = "checked";
+    }
+
+    if ($observacao['tipo'] == "remedio de uso continuo") {
+        $remedio = "checked";
+    }
+
+    if ($observacao['tipo'] == "seletividade alimentar") {
+        $seletividade = "checked";
+    }
+
+    if ($observacao['tipo'] == "Nenhuma") {
+        $nenhuma = "checked";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -23,24 +64,26 @@ $inscricao = mysqli_fetch_array($resultado);
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar inscrição</title>
-    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="css.css">
 </head>
 
 <body>
 
     <h1>Editar inscrição</h1>
 
-    <form action="salvar_edicao_inscricao.php" method="POST">
+    <form action="salvar_editar_inscricao.php" method="post">
 
-        <input type="hidden" name="idinscricao" value="<?php echo $inscricao['idinscricao']; ?>">
+        <input type="hidden" name="idinscricao"
+        value="<?php echo $inscricao['idinscricao']; ?>">
 
-        Participante:
-        <br>
+        Participante: <br>
 
         <select name="idparticipante">
 
             <?php
+
             $sql = "SELECT * FROM participante";
 
             $comando = mysqli_prepare($conexao, $sql);
@@ -51,28 +94,30 @@ $inscricao = mysqli_fetch_array($resultado);
 
             while ($participante = mysqli_fetch_array($participantes)) {
 
+                $idparticipante = $participante['idparticipante'];
+                $nome = $participante['nome'];
+
                 $selecionado = "";
 
-                if ($participante['idparticipante'] == $inscricao['idparticipante']) {
+                if ($idparticipante == $inscricao['idparticipante']) {
                     $selecionado = "selected";
                 }
 
-                echo "<option value='" . $participante['idparticipante'] . "' $selecionado>";
-                echo $participante['nome'];
-                echo "</option>";
+                echo "<option value='$idparticipante' $selecionado>$nome</option>";
             }
+
             ?>
 
         </select>
 
         <br><br>
 
-        Acampamento:
-        <br>
+        Acampamento: <br>
 
         <select name="idacampamento">
 
             <?php
+
             $sql = "SELECT * FROM acampamento";
 
             $comando = mysqli_prepare($conexao, $sql);
@@ -83,28 +128,31 @@ $inscricao = mysqli_fetch_array($resultado);
 
             while ($acampamento = mysqli_fetch_array($acampamentos)) {
 
+                $idacampamento = $acampamento['idacampamento'];
+                $nome = $acampamento['nome'];
+                $ano = $acampamento['ano'];
+
                 $selecionado = "";
 
-                if ($acampamento['idacampamento'] == $inscricao['idacampamento']) {
+                if ($idacampamento == $inscricao['idacampamento']) {
                     $selecionado = "selected";
                 }
 
-                echo "<option value='" . $acampamento['idacampamento'] . "' $selecionado>";
-                echo $acampamento['nome'];
-                echo "</option>";
+                echo "<option value='$idacampamento' $selecionado>$nome - $ano</option>";
             }
+
             ?>
 
         </select>
 
         <br><br>
 
-        Função:
-        <br>
+        Função: <br>
 
         <select name="idfuncao">
 
             <?php
+
             $sql = "SELECT * FROM funcao";
 
             $comando = mysqli_prepare($conexao, $sql);
@@ -115,69 +163,58 @@ $inscricao = mysqli_fetch_array($resultado);
 
             while ($funcao = mysqli_fetch_array($funcoes)) {
 
+                $idfuncao = $funcao['idfuncao'];
+                $tipo = $funcao['tipo'];
+
                 $selecionado = "";
 
-                if ($funcao['idfuncao'] == $inscricao['idfuncao']) {
+                if ($idfuncao == $inscricao['idfuncao']) {
                     $selecionado = "selected";
                 }
 
-                echo "<option value='" . $funcao['idfuncao'] . "' $selecionado>";
-                echo $funcao['tipo'];
-                echo "</option>";
+                echo "<option value='$idfuncao' $selecionado>$tipo</option>";
             }
+
             ?>
 
         </select>
 
         <br><br>
 
-        Observação:
+        Observações: <br><br>
+
+        <input type="checkbox" name="alergia" value="Alergia a glutem" <?php echo $alergia; ?>>
+        Alergia a glutem
+
         <br>
 
-        <?php
-        $sql = "SELECT * FROM observacao WHERE inscricao_idinscricao = ?";
+        <input type="checkbox" name="lactose" value="intolerante a lactose" <?php echo $lactose; ?>>
+        Intolerante a lactose
 
-        $comando = mysqli_prepare($conexao, $sql);
+        <br>
 
-        mysqli_stmt_bind_param($comando, "i", $idinscricao);
+        <input type="checkbox" name="remedio" value="remedio de uso continuo" <?php echo $remedio; ?>>
+        Remédio de uso contínuo
 
-        mysqli_stmt_execute($comando);
+        <br>
 
-        $resultado_observacao = mysqli_stmt_get_result($comando);
+        <input type="checkbox" name="seletividade" value="seletividade alimentar" <?php echo $seletividade; ?>>
+        Seletividade alimentar
 
-        $observacoes = array();
+        <br>
 
-        while ($observacao = mysqli_fetch_array($resultado_observacao)) {
-            $observacoes[] = $observacao['tipo'];
-        }
+        <input type="checkbox" name="nenhuma" value="Nenhuma" <?php echo $nenhuma; ?>>
+        Nenhuma
 
-        $opcoes = array(
-            "Alergia a glutem",
-            "intolerante a lactose",
-            "remedio de uso continuo",
-            "seletividade alimentar",
-            "Nenhuma"
-        );
-
-        foreach ($opcoes as $opcao) {
-
-            $marcado = "";
-
-            if (in_array($opcao, $observacoes)) {
-                $marcado = "checked";
-            }
-
-            echo "<input type='checkbox' name='observacao[]' value='$opcao' $marcado>";
-            echo $opcao . "<br><br>";
-        }
-        ?>
+        <br><br>
 
         <input type="submit" value="Salvar alterações">
 
     </form>
 
-    <a href="home.php">Início</a>
+    <br>
+
+    <a href="listar_inscricao.php">Voltar</a>
 
 </body>
-
 </html>
