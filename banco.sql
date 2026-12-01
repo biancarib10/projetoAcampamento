@@ -114,3 +114,80 @@ SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
+
+INSERT INTO participante (nome, data_nascimento, telefone, foto) VALUES
+('Ana Clara Souza', '2008-03-15', '62991234567', 'ana.jpg'),
+('João Pedro Silva', '2007-07-22', '62992345678', 'joao.jpg'),
+('Maria Eduarda Santos', '2009-01-10', '62993456789', 'maria.jpg'),
+('Lucas Gabriel Oliveira', '2008-11-05', '62994567890', 'lucas.jpg'),
+('Beatriz Alves Costa', '2007-09-18', '62995678901', 'beatriz.jpg'),
+('Rafael Henrique Lima', '2009-04-27', '62996789012', 'rafael.jpg'),
+('Larissa Vitória Pereira', '2008-06-14', '62997890123', 'larissa.jpg'),
+('Pedro Henrique Rocha', '2007-12-03', '62998901234', 'pedro.jpg'),
+('Gabriela Martins Souza', '2009-08-25', '62999012345', 'gabriela.jpg'),
+('Matheus Felipe Gomes', '2008-02-19', '62990123456', 'matheus.jpg');
+
+
+INSERT INTO acampamento (nome, ano) VALUES
+('Acampamento Maanaim', 2026),
+('Acampamento Vida Nova', 2026),
+('Acampamento Jovens em Ação', 2027),
+('Acampamento Renovar', 2027),
+('Acampamento Caminho da Fé', 2027),
+('Acampamento Nova Geração', 2028),
+('Acampamento Esperança', 2028),
+('Acampamento Luz do Mundo', 2028),
+('Acampamento Conexão Jovem', 2029),
+('Acampamento Tempo de Deus', 2029);
+
+
+INSERT INTO funcao (tipo) VALUES
+('Participante'),
+('Monitor'),
+('Coordenador'),
+('Líder de equipe'),
+('Músico'),
+('Cozinheiro'),
+('Responsável pela limpeza'),
+('Recepcionista'),
+('Voluntário'),
+('Organizador');
+
+
+INSERT INTO inscricao (idparticipante, idacampamento, idfuncao) VALUES
+(1, 1, 1),
+(2, 1, 2),
+(3, 1, 1),
+(4, 2, 1),
+(5, 2, 3),
+(6, 3, 1),
+(7, 3, 4),
+(8, 4, 1),
+(9, 5, 5),
+(10, 5, 9);
+
+
+INSERT INTO observacao (tipo, inscricao_idinscricao) VALUES
+('Necessita de autorização dos responsáveis.', 1),
+('Alergia alimentar informada na inscrição.', 2),
+('Participante menor de idade.', 3),
+('Necessita de acompanhamento durante as atividades.', 4),
+('Responsável pela organização da equipe.', 5),
+('Participará das atividades esportivas.', 6),
+('Atuará como líder de grupo.', 7),
+('Primeira participação no acampamento.', 8),
+('Responsável pela música durante o evento.', 9),
+('Atuará como voluntário nas atividades.', 10);
+
+
+INSERT INTO usuario (nome, email, senha) VALUES
+('Administrador', 'admin@maanaim.com', '123456'),
+('Ana Clara', 'ana@maanaim.com', 'ana123'),
+('João Pedro', 'joao@maanaim.com', 'joao123'),
+('Maria Eduarda', 'maria@maanaim.com', 'maria123'),
+('Lucas Gabriel', 'lucas@maanaim.com', 'lucas123'),
+('Beatriz Alves', 'beatriz@maanaim.com', 'bia123'),
+('Rafael Henrique', 'rafael@maanaim.com', 'rafael123'),
+('Larissa Vitória', 'larissa@maanaim.com', 'larissa123'),
+('Pedro Henrique', 'pedro@maanaim.com', 'pedro123'),
+('Gabriela Martins', 'gabriela@maanaim.com', 'gabi123');
